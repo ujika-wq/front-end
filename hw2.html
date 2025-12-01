@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+  * {
+  margin: 0;
+  padding: 0;
+}
+body{
+    background-color: azure;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.sign{
+  width: 300px;
+  margin: 100px;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+.sign h2{
+    margin-bottom: 20px;
+    color: #000;
+}
+
+    </style>
+</head>
+<body>
+    <div class="sign">
+        <input  id="a"><br><br>
+        <input  id="b"><br><br>
+        <input  id="c"><br><br>
+        <input  id="d"><br><br>
+        <p id="text"></p>
+    <button onclick="neg()">1</button>
+    <button onclick="hoyor()">2</button>
+    <button onclick="gurav()">3</button>
+    <button onclick="dorov()">4</button>
+    </div>
+<script>
+    function neg() {
+        let a = Number(document.getElementById("a").value);
+        let b = Number(document.getElementById("b").value);
+        let c = Number(document.getElementById("c").value);
+        let d = Number(document.getElementById("d").value);
+    let m;
+    if (a < b) {
+        if (a < c) {
+            m = a;
+        } else {
+            m = c;
+        }
+    } else {
+        if (b < c) {
+            m = b;
+        } else {
+            m = c;
+        }
+    }
+    if (d < m) {
+        m = d;
+    }
+     document.getElementById("text").innerText = "Baga too: " + m;
+}
+
+        function hoyor() {
+      let nilber = 0;
+      for (let i = 1; i <= 10; i++) {
+        if (i % 2 == 0) {
+          nilber = nilber+i;
+        }
+      }
+     document.getElementById("text").innerText = "1-10 toonii tegsh toonii niilber: " + nilber;
+    }
+        function gurav() {
+    let list = [0];
+    for (let i = 1; i <= 20; i++) {
+        if (i % 2 != 0) {
+            list.push(i);
+        }
+    }
+    document.getElementById("text").innerText = "1-20 hoorondoh sondgoi tooni jagsaalt: " + list;
+}
+      function dorov() { 
+      let a = Number(document.getElementById("a").value);
+        if (a <= 1) {
+                 document.getElementById("text").innerText = "anhni too bish"; 
+        }
+        for (let i = 2; i < a; i++){ 
+            if (a % i == 0){
+                document.getElementById("text").innerText = "anhni too bish";
+            }else if(a % i == 1){
+            document.getElementById("text").innerText = "anhni too mun";}
+        }
+    }
+    </script>
+</body>
+</html>
